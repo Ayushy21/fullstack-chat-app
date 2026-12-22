@@ -1,5 +1,9 @@
 # ✨ Full Stack Realtime Chat App ✨
 
+## Attribution
+
+This project follows [Burak's full-stack chat app tutorial](https://github.com/burakorkmez/fullstack-chat-app) ([video](https://youtu.be/ntKkVrQqBYY)). The original MIT license and copyright notice are preserved in [LICENSE](LICENSE).
+
 Highlights:
 
 - 🌟 Tech stack: MERN + Socket.io + TailwindCSS + Daisy UI
@@ -8,12 +12,12 @@ Highlights:
 - 🚀 Online user status
 - 👌 Global state management with Zustand
 - 🐞 Error handling both on the server and on the client
-- ⭐ At the end Deployment like a pro for FREE!
-- ⏳ And much more!
 
-### Setup .env file
+## Local development
 
-```js
+Create `backend/.env` with your development credentials. Do not commit the file.
+
+```dotenv
 MONGODB_URI=...
 PORT=5001
 JWT_SECRET=...
@@ -25,14 +29,32 @@ CLOUDINARY_API_SECRET=...
 NODE_ENV=development
 ```
 
-### Build the app
+Install dependencies from the repository root:
+
+```shell
+npm install --prefix backend
+npm install --prefix frontend
+```
+
+Run the backend and frontend in separate terminals from the repository root:
+
+```shell
+npm run dev --prefix backend
+```
+
+```shell
+npm run dev --prefix frontend
+```
+
+Open the Vite frontend at `http://localhost:5173`. The backend listens on port 5001 when configured above. For image uploads, configure the Cloudinary credentials.
+
+## Production build (local smoke check)
+
+Set `NODE_ENV=production` in `backend/.env`, then run from the repository root:
 
 ```shell
 npm run build
-```
-
-### Start the app
-
-```shell
 npm start
 ```
+
+Open `http://localhost:5001`. The backend serves the built frontend in production mode.
